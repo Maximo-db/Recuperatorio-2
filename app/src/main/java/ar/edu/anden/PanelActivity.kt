@@ -24,7 +24,13 @@ class PanelActivity : ComponentActivity(), SensorEventListener {
         setContentView(R.layout.panel)
         tilt = findViewById(R.id.tilt)
         findViewById<ComposeView>(R.id.board).setContent {
-            Board(model.state.collectAsStateWithLifecycle().value, { model.load(true) }, model::inspect)
+            Board(
+                state = model.state.collectAsStateWithLifecycle().value,
+                refresh = { model.load(true) },
+                onToggleLowBattery = model::toggleLowBattery,
+                inspect = model::inspect,
+                onMarkReviewed = model::markReviewed
+            )
         }
     }
     override fun onResume() {
@@ -44,3 +50,4 @@ class PanelActivity : ComponentActivity(), SensorEventListener {
     }
     override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) = Unit
 }
+
